@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import "../style/getemployee.css";
 
 const GetEmployee = ({ employeeId }) => {
   const [employee, setEmployee] = useState(null);
@@ -32,22 +31,24 @@ const GetEmployee = ({ employeeId }) => {
   if (!employee) return <p>Loading employee details...</p>;
 
   return (
-    <div className="employee-card">
-      <h2>Employee Profile</h2>
-      <div className="employee-details">
-        <p>
+    <div className="card mx-auto my-4" style={{ maxWidth: "500px" }}>
+      <div className="card-header text-center text-primary">
+        <h4>Employee Profile</h4>
+      </div>
+      <div className="card-body">
+        <p className="mb-2">
           <strong>Name:</strong> {employee.name}
         </p>
-        <p>
+        <p className="mb-2">
           <strong>Email:</strong> {employee.email}
         </p>
-        <p>
+        <p className="mb-2">
           <strong>Role:</strong> {employee.role}
         </p>
-        <p>
+        <p className="mb-2">
           <strong>Department:</strong> {employee.department}
         </p>
-        <p>
+        <p className="mb-2">
           <strong>Joining Date:</strong> {employee.joiningDate}
         </p>
       </div>

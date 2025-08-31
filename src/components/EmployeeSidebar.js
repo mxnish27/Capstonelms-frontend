@@ -1,39 +1,39 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
-import "./../style/sidebar.css";
 
 const EmployeeSidebar = () => {
   return (
-    <div className="sidebar">
-      <ul>
-        <li>
-          <NavLink
-            to=""
-            className={({ isActive }) => (isActive ? "active-link" : "")}
+    <div className="d-flex flex-column vh-100 p-3 border-end" style={{ width: "220px" }}>
+      <h5 className="mb-4">Employee Menu</h5>
+      <ul className="nav nav-pills flex-column gap-2">
+        <li className="nav-item">
+          <NavLink 
+            to="" 
+            className={({ isActive }) => "nav-link" + (isActive ? " active" : "")}
           >
-            My profile
+            My Profile
           </NavLink>
         </li>
-        <li>
-          <NavLink
-            to="apply-leave"
-            className={({ isActive }) => (isActive ? "active-link" : "")}
+        <li className="nav-item">
+          <NavLink 
+            to="apply-leave" 
+            className={({ isActive }) => "nav-link" + (isActive ? " active" : "")}
           >
             Apply Leave
           </NavLink>
         </li>
-        <li>
-          <NavLink
-            to="holiday-list"
-            className={({ isActive }) => (isActive ? "active-link" : "")}
+        <li className="nav-item">
+          <NavLink 
+            to="holiday-list" 
+            className={({ isActive }) => "nav-link" + (isActive ? " active" : "")}
           >
             Holiday List
           </NavLink>
         </li>
-        <li>
-          <NavLink
-            to="leave-history"
-            className={({ isActive }) => (isActive ? "active-link" : "")}
+        <li className="nav-item">
+          <NavLink 
+            to="leave-history" 
+            className={({ isActive }) => "nav-link" + (isActive ? " active" : "")}
           >
             Leave History
           </NavLink>

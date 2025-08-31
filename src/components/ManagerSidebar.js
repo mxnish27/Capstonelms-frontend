@@ -1,43 +1,29 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
-import "./../style/sidebar.css";
 
 const ManagerSidebar = () => {
+  const links = [
+    { to: "", label: "Notification" },
+    { to: "view-employee", label: "View Employees" },
+    { to: "holiday-list", label: "Holiday List" },
+    { to: "addemployee", label: "Add Employee" },
+  ];
+
   return (
-    <div className="sidebar">
-      <ul>
-        <li>
-          <NavLink
-            to=""
-            className={({ isActive }) => (isActive ? "active-link" : "")}
-          >
-            Notification
-          </NavLink>
-        </li>
-        <li>
-          <NavLink
-            to="view-employee"
-            className={({ isActive }) => (isActive ? "active-link" : "")}
-          >
-            View Employees
-          </NavLink>
-        </li>
-        <li>
-          <NavLink
-            to="holiday-list"
-            className={({ isActive }) => (isActive ? "active-link" : "")}
-          >
-            Holiday List
-          </NavLink>
-        </li>
-        <li>
-          <NavLink
-            to="addemployee"
-            className={({ isActive }) => (isActive ? "active-link" : "")}
-          >
-            Add Employee
-          </NavLink>
-        </li>
+    <div className="d-flex flex-column vh-100 p-3 bg-light border-end" style={{ width: "220px" }}>
+      <ul className="nav nav-pills flex-column gap-2">
+        {links.map((link) => (
+          <li className="nav-item" key={link.to}>
+            <NavLink
+              to={link.to}
+              className={({ isActive }) =>
+                "nav-link" + (isActive ? " active fw-bold" : " text-primary")
+              }
+            >
+              {link.label}
+            </NavLink>
+          </li>
+        ))}
       </ul>
     </div>
   );

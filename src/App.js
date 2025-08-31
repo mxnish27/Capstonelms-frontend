@@ -1,6 +1,6 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import {Toaster} from "react-hot-toast"
+//import {Toaster} from "react-hot-toast"
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Employee from "./pages/Employee";
@@ -9,7 +9,7 @@ import Manager from "./pages/Manager";
 function App() {
   return (
     <Router>
-    <Toaster />
+    
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import "../style/table.css";
 
 const HolidayList = () => {
   const [holidays, setHolidays] = useState([]);
@@ -17,35 +16,36 @@ const HolidayList = () => {
   }, []);
 
   return (
-    <div className="table-container">
-      <h2>Holiday List</h2>
-      <table className="styled-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Holiday Name</th>
-            <th>Date</th>
-          </tr>
-        </thead>
-        <tbody>
-          {holidays.length > 0 ? (
-            holidays.map((holiday, index) => (
-              <tr key={holiday._id || index}>
-                <td>{index + 1}</td>
-                <td>{holiday.name}</td>
-                <td>{holiday.date}</td>
-                <td>{holiday.day}</td>
-              </tr>
-            ))
-          ) : (
+    <div className="container my-4">
+      <h2 className="text-center text-primary mb-4">Holiday List</h2>
+      <div className="table-responsive">
+        <table className="table table-bordered table-striped text-center">
+          <thead className="table-light">
             <tr>
-              <td colSpan="4" className="no-data">
-                No Holidays Found
-              </td>
+              <th>#</th>
+              <th>Holiday Name</th>
+              <th>Date</th>
             </tr>
-          )}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {holidays.length > 0 ? (
+              holidays.map((holiday, index) => (
+                <tr key={index}>
+                  <td>{index + 1}</td>
+                  <td>{holiday.name}</td>
+                  <td>{holiday.date}</td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="3" className="text-muted">
+                  No Holidays Found
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };

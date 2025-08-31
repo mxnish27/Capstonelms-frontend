@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import "./../style/managerNotification.css";
 
 const ManagerNotifications = () => {
   const [notifications, setNotifications] = useState([
@@ -54,66 +53,68 @@ const ManagerNotifications = () => {
     setRemark("");
   };
 
+  const statusBadgeClass = (status) => {
+    switch (status.toLowerCase()) {
+      case "pending":
+        return "bg-warning text-dark";
+      case "accepted":
+        return "bg-success text-white";
+      case "rejected":
+        return "bg-danger text-white";
+      default:
+        return "bg-secondary text-white";
+    }
+  };
+
   return (
-    <div className="manager-notifications">
-      <h2>Leave Notifications</h2>
+    <div className="container my-4" style={{ maxWidth: "700px" }}>
+      <h2 className="text-center text-primary mb-4">Leave Notifications</h2>
       {notifications.length === 0 ? (
-        <p>No notifications available</p>
+        <p className="text-center text-muted">No notifications available</p>
       ) : (
-        <ul>
+        <div className="list-group">
           {notifications.map((notif) => (
-            <li key={notif.id} className="notification-card">
-              <p>
+            <div key={notif.id} className="list-group-item shadow-sm mb-2 rounded">
+              <p className="mb-1">
                 <strong>{notif.name}</strong> ({notif.empId}) applied for{" "}
-                <strong>{notif.leaveType}</strong> leave from {notif.fromDate}{" "}
-                to {notif.toDate}
+                <strong>{notif.leaveType}</strong> leave from {notif.fromDate} to {notif.toDate}
               </p>
-              <p>
-                Status:{" "}
-                <span className={`status ${notif.status.toLowerCase()}`}>
-                  {notif.status}
-                </span>
+              <p className="mb-2">
+                Status: <span className={`badge ${statusBadgeClass(notif.status)}`}>{notif.status}</span>
               </p>
 
               {notif.status === "Pending" && (
-                <div className="actions">
-                  <button
-                    className="accept-btn"
-                    onClick={() => handleAccept(notif.id)}
-                  >
+                <div className="d-flex gap-2 mb-2">
+                  <button className="btn btn-success btn-sm" onClick={() => handleAccept(notif.id)}>
                     Accept
                   </button>
-                  <button
-                    className="reject-btn"
-                    onClick={() => handleRejectClick(notif.id)}
-                  >
+                  <button className="btn btn-danger btn-sm" onClick={() => handleRejectClick(notif.id)}>
                     Reject
                   </button>
                 </div>
               )}
 
               {rejectingId === notif.id && notif.status === "Pending" && (
-                <div className="reject-form">
+                <div className="d-flex flex-column gap-2 mb-2">
                   <textarea
+                    className="form-control"
                     placeholder="Enter rejection remarks..."
                     value={remark}
                     onChange={(e) => setRemark(e.target.value)}
+                    rows={3}
                   />
-                  <button
-                    className="submit-reject-btn"
-                    onClick={() => handleRejectSubmit(notif.id)}
-                  >
+                  <button className="btn btn-warning btn-sm" onClick={() => handleRejectSubmit(notif.id)}>
                     Submit
                   </button>
                 </div>
               )}
 
               {notif.status === "Rejected" && notif.remarks && (
-                <p className="remarks">Remarks: {notif.remarks}</p>
+                <p className="fst-italic text-muted mb-0">Remarks: {notif.remarks}</p>
               )}
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );

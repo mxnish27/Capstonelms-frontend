@@ -1,18 +1,26 @@
 import React from "react";
-import "./../style/navbar.css";
 
 const Navbar = ({ isAuthenticated = true, onLogout }) => {
   return (
-    <nav className="navbar">
-      <div className="navbar-left">Leave Management System</div>
-      <div className="navbar-right">
-        {isAuthenticated ? (
-          <button onClick={onLogout} className="btn-logout">
-            Logout
-          </button>
-        ) : (
-          <button className="btn-login">Login</button>
-        )}
+    <nav className="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+      <div className="container">
+        <span className="navbar-brand fw-bold text-primary">
+          Leave Management
+        </span>
+        <div className="ms-auto">
+          {isAuthenticated ? (
+            <button
+              onClick={onLogout}
+              className="btn btn-danger btn-sm"
+            >
+              Logout
+            </button>
+          ) : (
+            <button className="btn btn-success btn-sm">
+              Login
+            </button>
+          )}
+        </div>
       </div>
     </nav>
   );

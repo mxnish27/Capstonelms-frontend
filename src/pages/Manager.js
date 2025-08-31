@@ -8,9 +8,12 @@ import ManagerNotification from "../components/ManagerNotification";
 
 const Manager = () => {
   return (
-    <div className="page-container">
+    <div className="d-flex">
+      {/* Sidebar */}
       <ManagerSidebar />
-      <div className="content">
+
+      {/* Content area */}
+      <div className="flex-grow-1 p-3">
         <Routes>
           <Route path="view-employee" element={<ManagerEmployees />} />
           <Route path="holiday-list" element={<HolidayList />} />

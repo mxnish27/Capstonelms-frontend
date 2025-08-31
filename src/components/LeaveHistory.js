@@ -1,5 +1,4 @@
 import React from "react";
-import "../style/leavehistory.css";
 
 const LeaveHistory = () => {
   const leaveData = [
@@ -37,52 +36,56 @@ const LeaveHistory = () => {
   };
 
   return (
-    <div className="leave-history">
-      <h2>Leave History</h2>
-      <table className="leave-table">
-        <thead>
-          <tr>
-            <th>From Date</th>
-            <th>To Date</th>
-            <th>Leave Type</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          {leaveData.map((leave) => {
-            const leaveStart = new Date(leave.fromDate);
-            const isFuture = leaveStart > today;
+    <div className="container my-4">
+      <h2 className="mb-3 text-primary text-center">Leave History</h2>
+      <div className="table-responsive">
+        <table className="table table-bordered table-striped text-center">
+          <thead className="table-light">
+            <tr>
+              <th>From Date</th>
+              <th>To Date</th>
+              <th>Leave Type</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {leaveData.map((leave) => {
+              const leaveStart = new Date(leave.fromDate);
+              const isFuture = leaveStart > today;
 
-            return (
-              <tr key={leave.id}>
-                <td>{leave.fromDate}</td>
-                <td>{leave.toDate}</td>
-                <td>{leave.leaveType}</td>
-                <td>{leave.status}</td>
-                <td>
-                  {isFuture && leave.status === "Approved" && (
-                    <button
-                      className="action-btn cancel-btn"
-                      onClick={() => handleCancel(leave.id)}
-                    >
-                      Cancel
-                    </button>
-                  )}
-                  {isFuture && leave.status === "Applied" && (
-                    <button
-                      className="action-btn withdraw-btn"
-                      onClick={() => handleWithdraw(leave.id)}
-                    >
-                      Withdraw
-                    </button>
-                  )}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+              return (
+                <tr key={leave.id}>
+                  <td>{leave.fromDate}</td>
+                  <td>{leave.toDate}</td>
+                  <td>{leave.leaveType}</td>
+                  <td>{leave.status}</td>
+                  <td>
+                    {isFuture && leave.status === "Approved" && (
+                      <button
+                        className="btn btn-danger btn-sm"
+                        onClick={() => handleCancel(leave.id)}
+                      >
+                        Cancel
+                      </button>
+                    )}
+                    {isFuture && leave.status === "Applied" && (
+                      <button
+                        className="btn btn-warning btn-sm"
+                        onClick={() => handleWithdraw(leave.id)}
+                      >
+                        Withdraw
+                      </button>
+                    )}
+                    
+                    
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };
